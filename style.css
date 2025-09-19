@@ -1,0 +1,206 @@
+body {
+    margin: 0;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    position: relative;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+    
+}
+
+
+html, body{
+    height: 100%;
+    margin: 0;
+}
+
+#background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transition: filter 0.5s ease-out;
+    background: linear-gradient(270deg, #1b0b21, #2d143c, #231942, #1b0b21);
+    background-size: 800% 800%;
+    animation: gradientMove 10s ease-in-out infinite;
+    z-index: -1;
+}
+
+#pulse-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(63, 25, 77, 0.5);
+    border-radius: 100%;
+    pointer-events: none; 
+    mix-blend-mode: screen; 
+    filter: blur(50px);
+    transition: opacity 0.05s linear; 
+}
+
+.Lines {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#playButton {
+ --glow-color: rgb(217, 176, 255);
+ --glow-spread-color: rgba(191, 123, 255, 0.781);
+ --enhanced-glow-color: rgb(231, 206, 255);
+ --btn-color: rgb(100, 61, 136);
+ border: .25em solid var(--glow-color);
+ padding: 1em 3em;
+ color: var(--glow-color);
+ font-size: 15px;
+ font-weight: bold;
+ background-color: var(--btn-color);
+ border-radius: 1em;
+ outline: none;
+ box-shadow: 0 0 1em .25em var(--glow-color),
+        0 0 4em 1em var(--glow-spread-color),
+        inset 0 0 .75em .25em var(--glow-color);
+ text-shadow: 0 0 .5em var(--glow-color);
+ position: relative;
+ transition: all 0.3s;
+}
+
+#playButton::after {
+ pointer-events: none;
+ content: "";
+ position: absolute;
+ top: 120%;
+ left: 0;
+ height: 100%;
+ width: 100%;
+ background-color: var(--glow-spread-color);
+ filter: blur(2em);
+ opacity: .7;
+ transform: perspective(1.5em) rotateX(35deg) scale(1, .6);
+}
+
+#playButton:hover {
+ color: var(--btn-color);
+ background-color: var(--glow-color);
+ box-shadow: 0 0 1em .25em var(--glow-color),
+        0 0 4em 2em var(--glow-spread-color),
+        inset 0 0 .75em .25em var(--glow-color);
+}
+
+#playButton:active {
+ box-shadow: 0 0 0.6em .25em var(--glow-color),
+        0 0 2.5em 2em var(--glow-spread-color),
+        inset 0 0 .5em .25em var(--glow-color);
+}
+
+#lyrics {
+    color: white;
+    font-family: 'Lexend', sans-serif;
+    font-size: 24px;
+    margin-right: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.Title h1{
+
+    color: rgb(255, 255, 255);
+    text-shadow:
+        0 0 8px rgb(217, 176, 255),
+        0 0 16px rgba(191, 123, 255, 0.781),
+        0 0 32px rgb(217, 176, 255);
+    font-weight: bold;
+    transition: color 0.3s, text-shadow 0.3s;
+    font-family: 'Lexend', sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 50px;
+}
+
+.resaltado{
+    color: rgb(217, 176, 255);
+    text-shadow:
+        0 0 8px rgb(217, 176, 255),
+        0 0 16px rgba(191, 123, 255, 0.781),
+        0 0 32px rgb(217, 176, 255);
+    font-weight: bold;
+    transition: color 0.3s, text-shadow 0.3s;
+}
+
+.resaltado2{
+    color: rgb(255, 254, 254);
+    text-shadow:
+        0 0 8px rgb(255, 176, 176),
+        0 0 16px rgba(255, 123, 123, 0.781),
+        0 0 32px rgb(255, 176, 176);
+    font-weight: bold;
+    transition: color 0.3s, text-shadow 0.3s;
+
+}
+
+.led-letter{
+    transition: color  0.2s, text-shadow 0.2s, opacity 0.2s;
+    color: rgb(255, 255, 255);
+    text-shadow:
+        0 0 8px rgb(217, 176, 255),
+        0 0 16px rgba(191, 123, 255, 0.781),
+        0 0 32px rgb(217, 176, 255);
+}
+
+.led-off{
+    color: #3a2b4d;
+    text-shadow: none;
+    opacity: 0.3;
+}
+
+#strobe-effect {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 1000;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+}
+
+.strobe-word{
+    font-size: 3rem;
+    font-family: 'Lexend', sans-serif;
+    color: white;
+    margin: 1vw;
+    animation: strobeFlash 0.15s infinite alternate;
+    overflow: hidden;
+    text-shadow:
+        0 0 1px rgb(217, 176, 255),
+        0 0 5px rgba(191, 123, 255, 0.781),
+        0 0 8px rgb(217, 176, 255);
+    
+}
+
+@keyframes strobeFlash{
+    from{ 
+        opacity: 0.2; 
+        transform: scale(0.9) rotate(-5deg);
+        filter: blur(1px);
+    }
+    to{ 
+        opacity: 1; 
+        transform: scale(1.2) rotate(5deg);
+        filter: blur(0);
+    }
+}
+
